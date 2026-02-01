@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        /* CSS: This makes the page look pretty */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6; /* Light pink background */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        img {
+            width: 200px; /* Adjust size of the cute GIF */
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            font-size: 1.2rem;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+            font-weight: bold;
+        }
+
+        #yesBtn:hover {
+            background-color: #f50057;
+            transform: scale(1.1); /* Makes button slightly bigger on hover */
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #333;
+            position: absolute; /* Allows us to move it anywhere */
+        }
+        
+        /* Hidden class to hide elements later */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="mainImage" src="shilbi1.png" alt="Cute bear">
+        
+        <h1 id="question">Hey Shilbii my love!! Will you be my Valentine?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript: This handles the logic
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const question = document.getElementById("question");
+        const mainImage = document.getElementById("mainImage");
+
+        // When the 'Yes' button is clicked
+        yesBtn.addEventListener("click", () => {
+            // 1. Change the question text
+            question.innerHTML = "YAY! I knew you would say yes! I lovee youu.. 💖";
+            
+            // 2. Change the image to the happy version
+            // REPLACE THE SRC BELOW WITH YOUR SUCCESS GIF URL
+            mainImage.src = "shilbi2.gif";
+            
+            // 3. Hide the buttons
+            document.querySelector(".buttons").style.display = "none";
+            
+            // Optional: Add confetti effect (simple background color change for now)
+            document.body.style.backgroundColor = "#ffc1e3";
+        });
+
+        // When the mouse hovers over the 'No' button
+        noBtn.addEventListener("mouseover", () => {
+            // Get the window size
+            const i = Math.floor(Math.random() * (window.innerWidth - 100));
+            const j = Math.floor(Math.random() * (window.innerHeight - 100));
+
+            // Move the button to a random position
+            noBtn.style.left = i + "px";
+            noBtn.style.top = j + "px";
+        });
+    </script>
+
+</body>
+</html>
